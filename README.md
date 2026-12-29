@@ -13,11 +13,11 @@ Enter a URL, get real-world performance data from Chrome UX Report (CrUX), AI-po
 
 ## Tech Stack
 
-- **Next.js 16** (App Router, Turbopack) + **React 19** + **TypeScript 5** (strict)
+- **Next.js 16** (App Router, Turbopack) + **React 19** + **TypeScript 7** (strict)
 - **Vercel AI SDK** with **OpenRouter** (`@openrouter/ai-sdk-provider`) — Claude for streaming analysis
 - **Sentry** (`@sentry/nextjs`) — error monitoring, tracing, session replay, AI monitoring
 - **TailwindCSS 4** + **shadcn/ui** + **Motion** (animation)
-- **Biome 2** — formatting and linting
+- **Oxlint** and **Oxfmt** — linting and formatting
 
 ## Development
 
@@ -26,7 +26,7 @@ pnpm install
 pnpm dev          # Start dev server (Turbopack)
 pnpm build        # Production build
 pnpm check-types  # Type checking
-pnpm lint         # Biome lint
+pnpm lint         # Oxlint
 ```
 
 Requires `OPENROUTER_API_KEY`, `GOOGLE_API_KEY`, and optionally Sentry env vars. See `.env.example`.
