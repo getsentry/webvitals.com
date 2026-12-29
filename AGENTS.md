@@ -17,11 +17,17 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 
 ## Stack
 
-- **Next.js 16** (App Router, Turbopack) + **React 19** + **TypeScript 5** (strict)
+- **Next.js 16** (App Router, Turbopack) + **React 19** + **TypeScript 7** (strict)
 - **Vercel AI SDK** with **OpenRouter** (`@openrouter/ai-sdk-provider`) using `anthropic/claude-sonnet-4.5` / `anthropic/claude-haiku-4.5`
 - **Sentry** (`@sentry/nextjs`) — error monitoring, tracing, session replay, AI monitoring
 - **TailwindCSS 4** + **shadcn/ui** (New York style, Lucide icons) + **Motion** (animation)
-- **Biome 2** — formatting (space indent, double quotes) and linting
+- **Oxlint** (`.oxlintrc.json`) and **Oxfmt** (`.oxfmtrc.json`) — linting and formatting
+
+### Dependencies held back on purpose
+
+- `ai` and `@ai-sdk/react` stay on the majors that `@workflow/ai` accepts as a peer. Its newest release still needs `ai` 6.
+- `web-vitals` stays on the soft-navigation build (`-soft-navs-`).
+- `next-plausible` stays on 3.x. Version 4 needs the site's own script URL from the Plausible dashboard, passed as `withPlausibleProxy({ src })`.
 
 ## Key Conventions
 
@@ -29,7 +35,7 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 - `cn()` from `@/lib/utils` for Tailwind class merging
 - `@/*` path alias maps to project root
 - API routes: `app/api/[route]/route.ts`, export `GET`/`POST`/etc.
-- Biome auto-organizes imports — don't manually sort
+- Oxfmt sorts imports — don't manually sort
 
 ## AI Tool Orchestration (`app/api/chat/route.ts`)
 
