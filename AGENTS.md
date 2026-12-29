@@ -25,8 +25,7 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 
 ### Dependencies held back on purpose
 
-- `ai` and `@ai-sdk/react` stay on the majors that `@workflow/ai` accepts as a peer. Its newest release still needs `ai` 6.
-- `web-vitals` stays on the soft-navigation build (`-soft-navs-`).
+- `ai` stays on 6.x: `@workflow/ai` has the peer dependency `ai: ^6`, also in its newest release (5.0.11).
 - `next-plausible` stays on 3.x. Version 4 needs the site's own script URL from the Plausible dashboard, passed as `withPlausibleProxy({ src })`.
 
 ## Key Conventions
